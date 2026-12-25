@@ -539,6 +539,30 @@ code {
   border: 1px dashed var(--ink-soft);
 }
 
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem 1.5rem;
+}
+
+.gallery img {
+  width: 100%;
+  aspect-ratio: 1280 / 820;
+  object-fit: cover;
+  object-position: top;
+  border: 1px solid var(--rule);
+}
+
+.gallery figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+
+.gallery strong {
+  color: var(--ink);
+}
+
 .stack-list {
   list-style: none;
   display: flex;
@@ -995,6 +1019,7 @@ code {
     margin-left: 0;
   }
 
+  .gallery,
   .skill-groups,
   .stories {
     grid-template-columns: 1fr;

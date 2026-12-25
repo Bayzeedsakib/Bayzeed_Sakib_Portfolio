@@ -59,14 +59,37 @@
       <section class="block wrap">
         <h2 class="block-label">Overview</h2>
         <div class="block-body detail">
-          <!-- PLACEHOLDER screenshot -->
-          <div class="shot placeholder">Screenshot to come</div>
+          <figure class="shot"><img src="../assets/screenshots/ecommerce-shop.webp" width="1280" height="820" alt="ShopEase store page with category filters and product cards showing price, stock left and an add to cart button" /></figure>
           <p>Visitors can fill a cart before signing up, and it merges into their account when they log in. Admins can restock products and see every order.</p>
           <p>Stock only goes down after Stripe confirms the payment. Prices are always read from the database, never from the browser.</p>
           <p class="project-links">
             <a href="https://github.com/Bayzeedsakib/secure-ecommerce-engine" target="_blank" rel="noopener noreferrer">Code</a>
           </p>
-          <p class="project-note">Live link to come. This project is not deployed yet.</p>
+          <p class="project-note">This project is not deployed yet. The code and setup steps are on GitHub.</p>
+        </div>
+      </section>
+
+      <section class="block wrap">
+        <h2 class="block-label">Walkthrough</h2>
+        <div class="block-body detail">
+          <div class="gallery">
+            <figure>
+              <a href="../assets/screenshots/ecommerce-cart.webp" target="_blank" rel="noopener"><img src="../assets/screenshots/ecommerce-cart.webp" width="1280" height="820" loading="lazy" alt="Cart with two products, quantity buttons and an order summary" /></a>
+              <figcaption><strong>Saved cart.</strong> A guest cart merges into the account after sign-up, and the server calculates the total.</figcaption>
+            </figure>
+            <figure>
+              <a href="../assets/screenshots/ecommerce-stripe.webp" target="_blank" rel="noopener"><img src="../assets/screenshots/ecommerce-stripe.webp" width="1280" height="820" loading="lazy" alt="Stripe Checkout page in sandbox mode, filled in with a test card" /></a>
+              <figcaption><strong>Stripe Checkout, in test mode.</strong> Items and amounts come from the server.</figcaption>
+            </figure>
+            <figure>
+              <a href="../assets/screenshots/ecommerce-confirmed.webp" target="_blank" rel="noopener"><img src="../assets/screenshots/ecommerce-confirmed.webp" width="1280" height="820" loading="lazy" alt="Order confirmation page showing a paid order" /></a>
+              <figcaption><strong>Payment confirmed.</strong> The server checks with Stripe, marks the order paid and empties the cart.</figcaption>
+            </figure>
+            <figure>
+              <a href="../assets/screenshots/ecommerce-admin.webp" target="_blank" rel="noopener"><img src="../assets/screenshots/ecommerce-admin.webp" width="1280" height="1000" loading="lazy" alt="Admin page listing products with editable stock and archive buttons" /></a>
+              <figcaption><strong>Store admin.</strong> Admins can restock, archive and restore products, and see every order.</figcaption>
+            </figure>
+          </div>
         </div>
       </section>
 
@@ -94,8 +117,22 @@
           <p>The success page and the Stripe webhook can arrive together. The order row is locked, so the second confirmation sees it is already paid and stock is taken once.</p>
           <h3>Two customers paying for the last item</h3>
           <p>Stock is reduced by one conditional update. The second order rolls back and its payment is refunded automatically.</p>
+          <h3>The browser closes after paying</h3>
+          <p>Pending orders are checked with Stripe whenever the order list is opened, so a payment isn't lost even without the webhook.</p>
           <h3>Proving it works</h3>
-          <p>37 end-to-end tests run these cases against a real test database, with a fake payment gateway in place of Stripe.</p>
+          <p>37 end-to-end tests run these cases against a real test database, with a fake payment gateway in place of Stripe. Another 15 cover the frontend components and configuration checks.</p>
+        </div>
+      </section>
+
+      <section class="block wrap">
+        <h2 class="block-label">Security</h2>
+        <div class="block-body detail">
+          <ul>
+            <li>Passwords are hashed with bcrypt, and a failed login takes the same time whether or not the email exists.</li>
+            <li>Every route needs a login unless it is marked public, and admin routes also check the role.</li>
+            <li>Requests with unknown fields are rejected, so nobody can set their own role, price or total.</li>
+            <li>Only Stripe test keys are accepted, so a real card can never be charged.</li>
+          </ul>
         </div>
       </section>
 
