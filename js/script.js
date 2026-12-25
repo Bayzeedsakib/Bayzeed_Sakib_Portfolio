@@ -70,3 +70,16 @@ document.querySelectorAll(".project[data-shot]").forEach((project) => {
 
   img.src = src;
 });
+
+// Resume button: the link opens the PDF in a new tab, and this also saves a copy.
+
+document.querySelectorAll("a[data-download]").forEach((link) => {
+  link.addEventListener("click", () => {
+    const save = document.createElement("a");
+    save.href = link.href;
+    save.download = link.dataset.download;
+    document.body.appendChild(save);
+    save.click();
+    save.remove();
+  });
+});

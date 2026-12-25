@@ -187,6 +187,67 @@ code {
   color: var(--ink-soft);
 }
 
+.intro {
+  position: relative;
+}
+
+.intro-photo {
+  position: absolute;
+  right: clamp(1.25rem, 5vw, 3rem);
+  bottom: clamp(3rem, 7vw, 5rem);
+  width: 13rem;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.placeholder {
+  display: grid;
+  place-items: center;
+  background: var(--paper-deep);
+  border: 1px dashed var(--ink-soft);
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+.intro-role {
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+
+.intro-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.45rem 1rem;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.button:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--paper);
+}
+
+.button--off,
+.button--off:hover {
+  background: none;
+  border: 1px dashed var(--ink-soft);
+  color: var(--ink-soft);
+}
+
 /* Sections: label in the left margin, content on the right */
 
 .block {
@@ -259,6 +320,55 @@ code {
   font-size: 0.88rem;
   color: var(--ink-soft);
   margin-top: 0.25rem;
+}
+
+/* Education */
+
+.degree {
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--ink);
+}
+
+.degree h3 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+  line-height: 1.15;
+  margin-bottom: 0.5rem;
+}
+
+.degree-when {
+  font-size: 0.85rem;
+  color: var(--accent);
+  margin-bottom: 0.4rem;
+}
+
+.degree-major {
+  color: var(--ink-soft);
+}
+
+.thesis {
+  margin-top: 1.75rem;
+  max-width: 38rem;
+}
+
+.thesis h4 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 1.55rem;
+  line-height: 1.2;
+  margin-bottom: 0.75rem;
+}
+
+.thesis ul {
+  margin: 1rem 0 1.25rem;
+  padding-left: 1.1rem;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.thesis li::marker {
+  color: var(--accent);
 }
 
 /* Projects */
@@ -339,6 +449,89 @@ code {
   color: var(--ink-soft);
   border-left: 2px solid var(--accent);
   padding-left: 0.9rem;
+}
+
+.project-links {
+  align-items: center;
+}
+
+.project-links .button::after {
+  content: none;
+}
+
+/* Project detail pages */
+
+.detail-head {
+  padding-block: clamp(2.5rem, 6vw, 4rem);
+}
+
+.detail-head h1 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(2.6rem, 7vw, 4.75rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  margin-block: 1.25rem;
+}
+
+.detail-head .intro-lead {
+  max-width: 38rem;
+}
+
+.detail-head .project-when {
+  margin-top: 1rem;
+}
+
+.detail > p,
+.detail > ul {
+  max-width: 38rem;
+}
+
+.detail > * + p {
+  margin-top: 0.9rem;
+}
+
+.detail h3 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 1.35rem;
+  line-height: 1.25;
+}
+
+.detail h3 + p {
+  margin-top: 0.4rem;
+}
+
+.detail p + h3 {
+  margin-top: 1.75rem;
+}
+
+.detail > ul:not(.stack-list) {
+  padding-left: 1.1rem;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.detail li::marker {
+  color: var(--accent);
+}
+
+.shot.placeholder {
+  aspect-ratio: 16 / 7;
+  border: 1px dashed var(--ink-soft);
+}
+
+.stack-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.stack-list li {
+  background: var(--paper-deep);
+  padding: 0.3rem 0.75rem;
+  font-size: 0.95rem;
 }
 
 /* Smaller projects, listed after the main five */
@@ -624,5 +817,13 @@ code {
   .project-when {
     grid-column: 2;
     margin-top: -0.6rem;
+  }
+}
+
+@media (max-width: 1080px) {
+  .intro-photo {
+    position: static;
+    margin-top: 2rem;
+    width: 10rem;
   }
 }
