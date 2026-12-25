@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A push failed with &quot;Permission denied (publickey)&quot; even though my remote was set up. It taught me to read the error before reaching for a fix."
+    />
+    <title>When GitHub didn't cooperate | Bayzeed</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Public+Sans:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <nav class="navbar wrap" aria-label="Main navigation">
+        <a class="logo" href="../index.html#top">Bayzeed</a>
+
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-label="Open navigation menu"
+          aria-controls="primary-menu"
+          aria-expanded="false"
+        >
+          Menu
+        </button>
+
+        <ul class="nav-links" id="primary-menu">
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#experience">Experience</a></li>
+          <li><a href="../index.html#education">Education</a></li>
+          <li><a href="../index.html#work">Work</a></li>
+          <li><a href="../index.html#try-api">Try my API</a></li>
+          <li><a href="../index.html#research">Research</a></li>
+          <li><a href="../index.html#skills">Skills</a></li>
+          <li><a href="../index.html#blog">Blog</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main">
+      <header class="detail-head wrap">
+        <p><a href="../index.html#blog">All stories</a></p>
+        <h1>When GitHub didn't cooperate</h1>
+        <p class="project-when">Technical experience</p>
+      </header>
+
+      <article class="block wrap">
+        <p class="block-label">Story</p>
+        <div class="block-body detail prose">
+          <p>While working on my programming assignments and projects, I was getting used to Git and GitHub for managing and uploading my code. I knew the routine: add, commit, push.</p>
+          <p>Then one push failed. My repository's remote was already configured, so I expected it to just work. Instead, the terminal said:</p>
+          <pre class="terminal">Permission denied (publickey)</pre>
+          <p>My first thought was that I had forgotten to make a commit. But the message didn't say anything about commits. It was about a key.</p>
+          <h2>Three separate things</h2>
+          <p>That was when I realized I had been treating Git and GitHub as one thing. They are separate parts of a workflow, and each can fail on its own:</p>
+          <ul>
+            <li><strong>Commits</strong> record my work on my own machine.</li>
+            <li><strong>The remote</strong> tells Git where to send that work.</li>
+            <li><strong>Authentication</strong> proves to GitHub that I'm allowed to send it.</li>
+          </ul>
+          <p>My commits and my remote could both be fine, and the push would still be refused because GitHub didn't accept my SSH key.</p>
+          <h2>What stayed with me</h2>
+          <p>I started paying more attention to what the terminal tells me instead of trying random commands and hoping one works. The answer is often already in the error message.</p>
+          <p>Understanding the problem is often more important than immediately trying to fix it.</p>
+          <p class="project-links"><a href="thesis-defence.html">Next story: When my thesis defence changed how I see research</a></p>
+        </div>
+      </article>
+    </main>
+
+    <footer class="site-footer wrap">
+      <p>© 2026 Bayzeed</p>
+      <p>
+        Plain HTML and CSS, no framework. Set in Newsreader and Public Sans.
+        Last updated December 2026.
+      </p>
+      <a href="#main">Back to top</a>
+    </footer>
+
+    <script src="../js/script.js"></script>
+  </body>
+</html>

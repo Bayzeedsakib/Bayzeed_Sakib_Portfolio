@@ -36,10 +36,13 @@
 
         <ul class="nav-links" id="primary-menu">
           <li><a href="#about">About</a></li>
+          <li><a href="#experience">Experience</a></li>
           <li><a href="#education">Education</a></li>
           <li><a href="#work">Work</a></li>
+          <li><a href="#try-api">Try my API</a></li>
           <li><a href="#research">Research</a></li>
           <li><a href="#skills">Skills</a></li>
+          <li><a href="#blog">Blog</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
@@ -76,16 +79,18 @@
               >Resume (CV)</a
             >
             <a
+              class="button button--line"
               href="https://www.linkedin.com/in/bayzeedsakib"
               target="_blank"
               rel="noopener noreferrer"
-              >LinkedIn</a
+              ><img src="assets/icons/linkedin.svg" alt="" width="18" height="18" />LinkedIn</a
             >
             <a
+              class="button button--line"
               href="https://github.com/Bayzeedsakib"
               target="_blank"
               rel="noopener noreferrer"
-              >GitHub</a
+              ><img src="assets/icons/github.svg" alt="" width="18" height="18" />GitHub</a
             >
           </p>
         </div>
@@ -97,16 +102,28 @@
         <div class="block-body about">
           <div class="about-copy">
             <p>
-              I'm a Computer Science graduate focused on backend
-              development. I've built a hospital management system in ASP.NET
-              Core, a JWT authentication API in .NET 9, a secure e-commerce
-              backend with role-based access control, and a NestJS API for a
-              music moderation app.
+              My interest in programming started with my elder brother, Mubtasim
+              Shahriar, who was into competitive programming from 2016. He would
+              hand me problems, like finding the fewest stones to remove from a
+              row so that no two neighbours share a colour, and we'd talk
+              through different ways to solve them.
             </p>
-            <p>My thesis explores Explainable AI for early diabetes prediction.</p>
             <p>
-              I'm looking for a Backend Developer role where I can ship real
-              features, collaborate with a team, and keep learning.
+              What fascinated me most was watching him turn a solution into
+              actual code. It was genuinely cool that logical thinking could
+              become something a computer understands. Those small moments led me
+              to study Computer Science at AIUB.
+            </p>
+            <p>
+              Today I enjoy backend development most: building APIs, working
+              with databases, and writing the logic that keeps an application
+              running. I'm looking for a backend developer role where I can ship
+              real features with a team and keep learning.
+            </p>
+            <p>
+              Away from the keyboard, I'm a big cricket and football fan. I
+              watch a lot of movies, and I like exploring new technology whenever
+              something catches my interest.
             </p>
             <p class="aside">
               <em
@@ -134,6 +151,55 @@
               <dd>models compared in the thesis study</dd>
             </div>
           </dl>
+        </div>
+      </section>
+
+      <!-- Video resume -->
+      <!--
+        Put the YouTube video id in data-video (the part after "v=" in the
+        link). The section stays hidden while it is empty.
+      -->
+      <section class="block wrap" id="video" data-video="" hidden>
+        <h2 class="block-label">Video resume</h2>
+        <div class="block-body">
+          <p class="block-intro">
+            A short introduction: my journey so far, what I've learned, and what
+            I plan to learn next.
+          </p>
+          <div class="video-frame"></div>
+        </div>
+      </section>
+
+      <!-- Experience -->
+      <section class="block wrap" id="experience">
+        <h2 class="block-label">Experience</h2>
+        <div class="block-body">
+          <header class="degree">
+            <p class="degree-when">July 2026 to October 2026 · 3 months</p>
+            <h3>Banking Operations Intern</h3>
+            <p>Mercantile Bank PLC, Banani Branch, Dhaka</p>
+          </header>
+          <div class="thesis">
+            <ul>
+              <li>
+                Gained exposure to import and export documentation, Letter of
+                Credit (LC) workflows, foreign remittance and foreign currency
+                transactions.
+              </li>
+              <li>
+                Assisted with documentation, record management and
+                administrative work.
+              </li>
+              <li>
+                Worked alongside branch employees and saw how customer service
+                runs in a professional banking environment.
+              </li>
+              <li>
+                Developed a better understanding of data confidentiality,
+                careful documentation and workplace communication.
+              </li>
+            </ul>
+          </div>
         </div>
       </section>
 
@@ -451,6 +517,52 @@
         </div>
       </section>
 
+      <!-- Try my API: requests go through the /eventhive rewrite in vercel.json -->
+      <section class="block wrap" id="try-api">
+        <h2 class="block-label">Try my API</h2>
+        <div class="block-body">
+          <p class="block-intro">
+            Backend work is hard to show in a screenshot, so here is the real
+            thing. Pick a request and it goes to the live EventHive API. Two of
+            them are meant to fail, because good errors matter too.
+          </p>
+          <div class="api" data-base="/eventhive">
+            <div class="api-requests" role="group" aria-label="Choose a request">
+              <button type="button" data-method="GET" data-path="/events">
+                <b>GET</b> List all events
+              </button>
+              <button type="button" data-method="GET" data-path="/events/abc">
+                <b>GET</b> Ask for an invalid id
+              </button>
+              <button type="button" data-method="POST" data-path="/bookings">
+                <b>POST</b> Book without logging in
+              </button>
+            </div>
+            <form class="api-search">
+              <label for="api-term">Search events</label>
+              <input
+                id="api-term"
+                name="term"
+                type="search"
+                maxlength="60"
+                autocomplete="off"
+                placeholder="a word from a title"
+              />
+              <button type="submit">Search</button>
+            </form>
+            <div class="api-output">
+              <p class="api-status" role="status">
+                Choose a request to see the response.
+              </p>
+              <pre class="api-body" tabindex="0" aria-label="Response body" hidden></pre>
+            </div>
+          </div>
+          <p class="project-links api-more">
+            <a href="projects/eventhive-api.html">How it was built</a>
+          </p>
+        </div>
+      </section>
+
       <!-- Research -->
       <section class="block wrap" id="research">
         <h2 class="block-label">Research</h2>
@@ -514,46 +626,101 @@
       <section class="block wrap" id="skills">
         <h2 class="block-label">Skills</h2>
         <div class="block-body">
-          <dl class="skills">
-            <div>
-              <dt>Languages</dt>
-              <dd>C#, TypeScript, JavaScript, SQL, Python, Kotlin, PHP, C++</dd>
-            </div>
-            <div>
-              <dt>Backend</dt>
-              <dd>
-                ASP.NET Core (MVC and Web API), Entity Framework Core, NestJS,
-                Express, Node.js
-              </dd>
-            </div>
-            <div>
-              <dt>Databases</dt>
-              <dd>
-                PostgreSQL, SQL Server, SQLite, MySQL, with Prisma and TypeORM
-              </dd>
-            </div>
-            <div>
-              <dt>Testing and tools</dt>
-              <dd>
-                Vitest, Supertest, Docker Compose, Git, Swagger, Scalar, Stripe
-                test mode, Render
-              </dd>
-            </div>
-            <div>
-              <dt>Frontend</dt>
-              <dd>React, Next.js, Vite. Enough to build a UI for my own APIs.</dd>
-            </div>
-            <div>
-              <dt>Machine learning</dt>
-              <dd>
-                pandas, scikit-learn, XGBoost, LightGBM, CatBoost, SHAP, LIME
-              </dd>
-            </div>
-            <div>
-              <dt>Mobile</dt>
-              <dd>Android in Kotlin, with Firebase Auth and Firestore</dd>
-            </div>
-          </dl>
+          <div class="skill-groups">
+            <section class="skill-group">
+              <h3>Languages</h3>
+              <ul class="skill-tiles">
+                <li><img src="assets/icons/csharp.svg" alt="" width="32" height="32" loading="lazy" />C#</li>
+                <li><img src="assets/icons/typescript.svg" alt="" width="32" height="32" loading="lazy" />TypeScript</li>
+                <li><img src="assets/icons/javascript.svg" alt="" width="32" height="32" loading="lazy" />JavaScript</li>
+                <li><img src="assets/icons/python.svg" alt="" width="32" height="32" loading="lazy" />Python</li>
+                <li><img src="assets/icons/kotlin.svg" alt="" width="32" height="32" loading="lazy" />Kotlin</li>
+                <li><img src="assets/icons/php.svg" alt="" width="32" height="32" loading="lazy" />PHP</li>
+                <li><img src="assets/icons/cplusplus.svg" alt="" width="32" height="32" loading="lazy" />C++</li>
+              </ul>
+              <p>Also SQL</p>
+            </section>
+            <section class="skill-group">
+              <h3>Backend</h3>
+              <ul class="skill-tiles">
+                <li><img src="assets/icons/dotnetcore.svg" alt="" width="32" height="32" loading="lazy" />ASP.NET Core</li>
+                <li><img src="assets/icons/nestjs.svg" alt="" width="32" height="32" loading="lazy" />NestJS</li>
+                <li><img src="assets/icons/express.svg" alt="" width="32" height="32" loading="lazy" />Express</li>
+                <li><img src="assets/icons/nodejs.svg" alt="" width="32" height="32" loading="lazy" />Node.js</li>
+              </ul>
+              <p>Also Entity Framework Core. MVC and Web API</p>
+            </section>
+            <section class="skill-group">
+              <h3>Databases</h3>
+              <ul class="skill-tiles">
+                <li><img src="assets/icons/postgresql.svg" alt="" width="32" height="32" loading="lazy" />PostgreSQL</li>
+                <li><img src="assets/icons/microsoftsqlserver.svg" alt="" width="32" height="32" loading="lazy" />SQL Server</li>
+                <li><img src="assets/icons/mysql.svg" alt="" width="32" height="32" loading="lazy" />MySQL</li>
+                <li><img src="assets/icons/sqlite.svg" alt="" width="32" height="32" loading="lazy" />SQLite</li>
+                <li><img src="assets/icons/prisma.svg" alt="" width="32" height="32" loading="lazy" />Prisma</li>
+              </ul>
+              <p>Also TypeORM</p>
+            </section>
+            <section class="skill-group">
+              <h3>Testing and tools</h3>
+              <ul class="skill-tiles">
+                <li><img src="assets/icons/vitest.svg" alt="" width="32" height="32" loading="lazy" />Vitest</li>
+                <li><img src="assets/icons/docker.svg" alt="" width="32" height="32" loading="lazy" />Docker Compose</li>
+                <li><img src="assets/icons/git.svg" alt="" width="32" height="32" loading="lazy" />Git</li>
+                <li><img src="assets/icons/swagger.svg" alt="" width="32" height="32" loading="lazy" />Swagger</li>
+              </ul>
+              <p>Also Supertest, Scalar, Stripe test mode, Render</p>
+            </section>
+            <section class="skill-group">
+              <h3>Frontend</h3>
+              <ul class="skill-tiles">
+                <li><img src="assets/icons/react.svg" alt="" width="32" height="32" loading="lazy" />React</li>
+                <li><img src="assets/icons/nextjs.svg" alt="" width="32" height="32" loading="lazy" />Next.js</li>
+                <li><img src="assets/icons/vitejs.svg" alt="" width="32" height="32" loading="lazy" />Vite</li>
+              </ul>
+              <p>Enough to build a UI for my own APIs</p>
+            </section>
+            <section class="skill-group">
+              <h3>Machine learning</h3>
+              <ul class="skill-tiles">
+                <li><img src="assets/icons/pandas.svg" alt="" width="32" height="32" loading="lazy" />pandas</li>
+                <li><img src="assets/icons/scikitlearn.svg" alt="" width="32" height="32" loading="lazy" />scikit-learn</li>
+              </ul>
+              <p>Also XGBoost, LightGBM, CatBoost, SHAP, LIME</p>
+            </section>
+            <section class="skill-group">
+              <h3>Mobile</h3>
+              <ul class="skill-tiles">
+                <li><img src="assets/icons/android.svg" alt="" width="32" height="32" loading="lazy" />Android</li>
+                <li><img src="assets/icons/firebase.svg" alt="" width="32" height="32" loading="lazy" />Firebase</li>
+              </ul>
+              <p>In Kotlin, with Firebase Auth and Firestore</p>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <!-- Blog -->
+      <section class="block wrap" id="blog">
+        <h2 class="block-label">Blog</h2>
+        <div class="block-body">
+          <p class="block-intro">
+            Two real moments that changed how I work.
+          </p>
+          <div class="stories">
+            <article class="story">
+              <p class="paper-meta">Technical experience</p>
+              <h3><a href="blog/github-permission-denied.html">When GitHub didn't cooperate</a></h3>
+              <p>A push failed with "Permission denied (publickey)" even though my remote was set up. It taught me to read the error before reaching for a fix.</p>
+              <p class="project-links"><a href="blog/github-permission-denied.html" aria-label="Read the story: When GitHub didn't cooperate">Read the story</a></p>
+            </article>
+            <article class="story">
+              <p class="paper-meta">Research experience</p>
+              <h3><a href="blog/thesis-defence.html">When my thesis defence changed how I see research</a></h3>
+              <p>The examiners asked what our work actually contributed. That question changed what I think good research is.</p>
+              <p class="project-links"><a href="blog/thesis-defence.html" aria-label="Read the story: When my thesis defence changed how I see research">Read the story</a></p>
+            </article>
+          </div>
         </div>
       </section>
 
