@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A NestJS API where moderators manage their profile, tracks and playlists, with a Next.js dashboard on top."
+    />
+    <title>Music App Moderator | Bayzeed</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Public+Sans:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <nav class="navbar wrap" aria-label="Main navigation">
+        <a class="logo" href="../index.html#top">Bayzeed</a>
+
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-label="Open navigation menu"
+          aria-controls="primary-menu"
+          aria-expanded="false"
+        >
+          Menu
+        </button>
+
+        <ul class="nav-links" id="primary-menu">
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#experience">Experience</a></li>
+          <li><a href="../index.html#education">Education</a></li>
+          <li><a href="../index.html#work">Work</a></li>
+          <li><a href="../index.html#try-api">Try my API</a></li>
+          <li><a href="../index.html#research">Research</a></li>
+          <li><a href="../index.html#skills">Skills</a></li>
+          <li><a href="../index.html#blog">Blog</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main">
+      <header class="detail-head wrap">
+        <p><a href="../index.html#work">All projects</a></p>
+        <h1>Music App Moderator</h1>
+        <p class="intro-lead">A NestJS API where moderators manage their profile, tracks and playlists, with a Next.js dashboard on top.</p>
+        <p class="project-when">2025</p>
+      </header>
+
+      <section class="block wrap">
+        <h2 class="block-label">Overview</h2>
+        <div class="block-body detail">
+          <!-- PLACEHOLDER screenshot -->
+          <div class="shot placeholder">Screenshot to come</div>
+          <p>The API has 15 endpoints, most of them behind a Passport JWT guard. I built it to practice all three TypeORM relations: one-to-one for profiles, one-to-many for tracks, many-to-many for playlists.</p>
+          <p>The dashboard loads its first data on the server and handles forms and edits in the browser.</p>
+          <p class="project-links">
+            <a href="https://github.com/Bayzeedsakib/backend-project" target="_blank" rel="noopener noreferrer">API code</a>
+            <a href="https://github.com/Bayzeedsakib/next-app-angel" target="_blank" rel="noopener noreferrer">Dashboard code</a>
+          </p>
+          <p class="project-note">Live link to come. This project is not deployed yet.</p>
+        </div>
+      </section>
+
+      <section class="block wrap">
+        <h2 class="block-label">Tech stack</h2>
+        <div class="block-body detail">
+          <ul class="stack-list">
+            <li>NestJS</li>
+            <li>TypeORM</li>
+            <li>PostgreSQL</li>
+            <li>Passport</li>
+            <li>Next.js 16</li>
+            <li>Tailwind CSS</li>
+            <li>Zod</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="block wrap">
+        <h2 class="block-label">Challenges</h2>
+        <div class="block-body detail">
+          <h3>Keeping the login token safe</h3>
+          <p>The dashboard keeps the token in an HTTP-only cookie instead of local storage, and protected pages send visitors to the login page.</p>
+          <h3>Modelling tracks and playlists</h3>
+          <p>A track belongs to one moderator but can sit in many playlists, so the two relations had to work together.</p>
+        </div>
+      </section>
+
+      <section class="block wrap">
+        <h2 class="block-label">Future plans</h2>
+        <div class="block-body detail">
+          <ul>
+            <li>Limit each moderator to editing their own account and tracks.</li>
+            <li>Replace automatic table syncing with database migrations.</li>
+            <li>Deploy the API and dashboard.</li>
+          </ul>
+          <p class="project-links"><a href="eventhive-api.html">Next project: EventHive API</a></p>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="site-footer wrap">
+      <p>© 2026 Bayzeed</p>
+      <p>
+        Plain HTML and CSS, no framework. Set in Newsreader and Public Sans.
+        Last updated December 2026.
+      </p>
+      <a href="#main">Back to top</a>
+    </footer>
+
+    <script src="../js/script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A REST API for booking event tickets. Organizers create events, and attendees search, book and cancel."
+    />
+    <title>EventHive API | Bayzeed</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Public+Sans:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <nav class="navbar wrap" aria-label="Main navigation">
+        <a class="logo" href="../index.html#top">Bayzeed</a>
+
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-label="Open navigation menu"
+          aria-controls="primary-menu"
+          aria-expanded="false"
+        >
+          Menu
+        </button>
+
+        <ul class="nav-links" id="primary-menu">
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#experience">Experience</a></li>
+          <li><a href="../index.html#education">Education</a></li>
+          <li><a href="../index.html#work">Work</a></li>
+          <li><a href="../index.html#try-api">Try my API</a></li>
+          <li><a href="../index.html#research">Research</a></li>
+          <li><a href="../index.html#skills">Skills</a></li>
+          <li><a href="../index.html#blog">Blog</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main">
+      <header class="detail-head wrap">
+        <p><a href="../index.html#work">All projects</a></p>
+        <h1>EventHive API</h1>
+        <p class="intro-lead">A REST API for booking event tickets. Organizers create events, and attendees search, book and cancel.</p>
+        <p class="project-when">2026</p>
+      </header>
+
+      <section class="block wrap">
+        <h2 class="block-label">Overview</h2>
+        <div class="block-body detail">
+          <figure class="shot"><img src="../assets/screenshots/eventhive-api.png" alt="Real responses from the live EventHive API: a search that returns one event, a booking request without a token rejected with 401, and an invalid id rejected with 400." /></figure>
+          <p>There are ten endpoints for accounts, events and bookings. Organizers manage only their own events, and anyone who is logged in can see and cancel their own bookings.</p>
+          <p>I used the plain <code>pg</code> driver instead of an ORM, so every query is written by hand and parameterized. The database enforces the same rules as the code, with checks and foreign keys.</p>
+          <p class="project-links">
+            <a href="https://eventhive-api-0fup.onrender.com/api/v1/events" target="_blank" rel="noopener noreferrer">Live API</a>
+            <a href="https://github.com/Bayzeedsakib/eventhive-api" target="_blank" rel="noopener noreferrer">Code</a>
+          </p>
+          <p class="project-note">The live API is on a free plan, so the first request can take about 20 seconds while it wakes up.</p>
+        </div>
+      </section>
+
+      <section class="block wrap">
+        <h2 class="block-label">Tech stack</h2>
+        <div class="block-body detail">
+          <ul class="stack-list">
+            <li>Node.js 22</li>
+            <li>TypeScript (strict)</li>
+            <li>Express 5</li>
+            <li>PostgreSQL on NeonDB</li>
+            <li>JWT</li>
+            <li>bcrypt</li>
+            <li>Render</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="block wrap">
+        <h2 class="block-label">Challenges</h2>
+        <div class="block-body detail">
+          <h3>Two people, one last ticket</h3>
+          <p>A booking locks the event row and takes the seats in the same transaction, so the last ticket can only be sold once.</p>
+          <h3>Changing the seat count after sales</h3>
+          <p>When an organizer edits the total, the free seats are recalculated from confirmed bookings instead of being trusted from the request.</p>
+        </div>
+      </section>
+
+      <section class="block wrap">
+        <h2 class="block-label">Future plans</h2>
+        <div class="block-body detail">
+          <ul>
+            <li>Add automated tests, starting with two bookings racing for the last seat.</li>
+            <li>Split the event list into pages, so it stays fast as events grow.</li>
+          </ul>
+          <p class="project-links"><a href="secure-ecommerce-engine.html">Next project: Secure E-Commerce Engine</a></p>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="site-footer wrap">
+      <p>© 2026 Bayzeed</p>
+      <p>
+        Plain HTML and CSS, no framework. Set in Newsreader and Public Sans.
+        Last updated December 2026.
+      </p>
+      <a href="#main">Back to top</a>
+    </footer>
+
+    <script src="../js/script.js"></script>
+  </body>
+</html>

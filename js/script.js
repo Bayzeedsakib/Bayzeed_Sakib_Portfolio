@@ -39,7 +39,7 @@ document.addEventListener("keydown", (event) => {
 });
 
 window.addEventListener("resize", () => {
-  if (window.innerWidth > 680) setMenu(false);
+  if (window.innerWidth > 980) setMenu(false);
 });
 
 // Project screenshots
@@ -70,3 +70,98 @@ document.querySelectorAll(".project[data-shot]").forEach((project) => {
 
   img.src = src;
 });
+
+// Resume button: the link opens the PDF in a new tab, and this also saves a copy.
+
+document.querySelectorAll("a[data-download]").forEach((link) => {
+  link.addEventListener("click", () => {
+    const save = document.createElement("a");
+    save.href = link.href;
+    save.download = link.dataset.download;
+    document.body.appendChild(save);
+    save.click();
+    save.remove();
+  });
+});
+
+// Video resume: shown once data-video has a YouTube id.
+
+const video = document.querySelector("#video[data-video]");
+
+if (video && video.dataset.video.trim()) {
+  const frame = document.createElement("iframe");
+  const id = encodeURIComponent(video.dataset.video.trim());
+  frame.src = `https://www.youtube-nocookie.com/embed/${id}`;
+  frame.title = "Video resume";
+  frame.loading = "lazy";
+  frame.allow = "encrypted-media; picture-in-picture; fullscreen";
+  video.querySelector(".video-frame").appendChild(frame);
+  video.hidden = false;
+}
+
+// Try my API: sends a real request to EventHive and prints the response.
+
+const api = document.querySelector(".api");
+
+if (api) {
+  const status = api.querySelector(".api-status");
+  const output = api.querySelector(".api-body");
+  const buttons = api.querySelectorAll("button");
+  const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+  // The free server sleeps when idle and answers 502 to 504 while it wakes up.
+  async function request(method, path) {
+    const deadline = Date.now() + 75000;
+    while (true) {
+      const response = await fetch(api.dataset.base + path, {
+        method,
+        headers: method === "POST" ? { "Content-Type": "application/json" } : {},
+        body: method === "POST" ? "{}" : undefined,
+        signal: AbortSignal.timeout(Math.max(1000, deadline - Date.now())),
+      });
+      const waking = response.status >= 502 && response.status <= 504;
+      if (!waking) return { code: response.status, json: await response.json() };
+      if (Date.now() + 3000 > deadline) throw new Error("Server is not awake");
+      await wait(3000);
+    }
+  }
+
+  async function run(method, path, pressed) {
+    buttons.forEach((button) => {
+      button.disabled = true;
+      button.setAttribute("aria-pressed", String(button === pressed));
+    });
+    output.hidden = true;
+    status.textContent = `${method} /api/v1${path} ...`;
+    const slow = setTimeout(() => {
+      status.textContent += " waking the free server, this can take up to a minute";
+    }, 3000);
+    const start = performance.now();
+
+    try {
+      const { code, json } = await request(method, path);
+      const ms = Math.round(performance.now() - start);
+      status.textContent = `${method} /api/v1${path} → ${code} in ${ms} ms`;
+      output.textContent = JSON.stringify(json, null, 2);
+      output.scrollTop = 0;
+      output.hidden = false;
+    } catch {
+      status.textContent = "The API didn't answer. Please try again in a minute.";
+    } finally {
+      clearTimeout(slow);
+      buttons.forEach((button) => (button.disabled = false));
+    }
+  }
+
+  api.querySelectorAll("[data-path]").forEach((button) => {
+    button.addEventListener("click", () =>
+      run(button.dataset.method, button.dataset.path, button)
+    );
+  });
+
+  api.querySelector(".api-search").addEventListener("submit", (event) => {
+    event.preventDefault();
+    const term = event.target.elements.term.value.trim();
+    run("GET", term ? `/events?search=${encodeURIComponent(term)}` : "/events");
+  });
+}

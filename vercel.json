@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/eventhive/:path*",
+      "destination": "https://eventhive-api-0fup.onrender.com/api/v1/:path*"
+    }
+  ]
+}
